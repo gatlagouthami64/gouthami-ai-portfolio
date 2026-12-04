@@ -1,16 +1,26 @@
-# AI Customer Support System Using Generative AI
+# Bank Loan Default Prediction Using Machine Learning
 
-Document-grounded customer support assistant for product, service, returns, and troubleshooting FAQs.
+Domain: Banking
 
-## Stack
-Python, LangChain, Ollama, FAISS, Hugging Face Sentence Transformers, PyPDF, Streamlit.
+Classifies a demo applicant record into a target risk class.
 
-## Run locally
-1. Install Ollama and pull a model: `ollama pull llama3.2`
-2. Create and activate a Python virtual environment.
-3. Install dependencies: `pip install -r requirements.txt`
-4. Add your authorized PDF, TXT, or Markdown files to `data/`.
-5. Build the index: `python ingest.py`
-6. Start the UI: `streamlit run app.py`
+## Features
+- Data preparation and missing-value handling
+- Logistic Regression, Decision Tree, Random Forest, and SVM comparison
+- Random Forest hyperparameter tuning with GridSearchCV and cross-validation
+- Accuracy, classification report, and ROC-AUC evaluation
+- Saved preprocessing + model pipeline using joblib
+- Streamlit UI and FastAPI prediction endpoint
 
-The included `data/sample_knowledge.txt` is demonstration content only. Add authoritative documents for a real deployment. Answers are not guaranteed; verify important advice against official sources.
+## Run
+1. `python -m venv .venv` and activate it.
+2. `pip install -r requirements.txt`
+3. `python train.py` — creates a synthetic demo dataset if `data/dataset.csv` is absent.
+4. `streamlit run app.py`
+5. Optional API: `uvicorn api:app --reload`; visit `/docs`.
+
+## Use your own data
+Replace `data/dataset.csv` with an authorized dataset containing a binary column named `target`. The demo input form expects eight numeric features. For a real dataset, update the feature form and API schema to match your columns.
+
+## Responsible use
+The included dataset is synthetic and the reported metrics are generated at training time. Do not claim the resume's stated accuracy using this synthetic example. For lending or employment use, assess fairness, explainability, privacy, data quality, and applicable laws before deployment.
