@@ -1,6 +1,6 @@
-# AI-Powered Agriculture Advisory Chatbot
+# AI Customer Support System Using Generative AI
 
-Agritech knowledge assistant for crop selection, cultivation practices, seasonal suitability, and farming best practices.
+Document-grounded customer support assistant for product, service, returns, and troubleshooting FAQs.
 
 ## Stack
 Python, LangChain, Ollama, FAISS, Hugging Face Sentence Transformers, PyPDF, Streamlit.
