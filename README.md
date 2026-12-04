@@ -1,24 +1,16 @@
-# Agentic AI Healthcare Insurance Claims & Patient Support
+# AI-Powered Agriculture Advisory Chatbot
 
-An Azure-ready demonstration of an agentic RAG assistant for questions about insurance policy coverage, claims steps, benefits, and billing terminology.
+Agritech knowledge assistant for crop selection, cultivation practices, seasonal suitability, and farming best practices.
 
-## Architecture
-User → Streamlit UI → FastAPI → LangGraph workflow → Azure OpenAI response generation
-                                      ↘ Azure AI Search retrieval
+## Stack
+Python, LangChain, Ollama, FAISS, Hugging Face Sentence Transformers, PyPDF, Streamlit.
 
-The included local mode uses a small in-memory knowledge base so the workflow can be tested without cloud credentials. Azure AI Search and Azure OpenAI settings are provided as configuration points.
+## Run locally
+1. Install Ollama and pull a model: `ollama pull llama3.2`
+2. Create and activate a Python virtual environment.
+3. Install dependencies: `pip install -r requirements.txt`
+4. Add your authorized PDF, TXT, or Markdown files to `data/`.
+5. Build the index: `python ingest.py`
+6. Start the UI: `streamlit run app.py`
 
-## Setup
-1. Python 3.10 or 3.11 recommended.
-2. `python -m venv .venv`
-3. Activate the environment.
-4. `pip install -r requirements.txt`
-5. Copy `.env.example` to `.env` and configure Azure values if using cloud mode.
-6. Run API: `uvicorn app.api:app --reload`
-7. In another terminal: `streamlit run app/streamlit_app.py`
-
-## Environment
-Set `USE_AZURE=false` for local demo mode. For Azure mode, fill in the Azure OpenAI and Azure AI Search settings in `.env`.
-
-## Safety
-This is a portfolio prototype, not a medical or insurance adjudication system. It must not make coverage guarantees, diagnose, or replace an insurer's official claims process. Use synthetic or de-identified data only.
+The included `data/sample_knowledge.txt` is demonstration content only. Add authoritative documents for a real deployment. Answers are not guaranteed; verify important advice against official sources.
