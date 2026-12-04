@@ -1,8 +1,8 @@
-# Bank Loan Default Prediction Using Machine Learning
+# Employee Attrition Prediction & Workforce Retention Analysis
 
-Domain: Banking
+Domain: Human Resources
 
-Classifies a demo applicant record into a target risk class.
+Classifies a demo employee record into an attrition target class.
 
 ## Features
 - Data preparation and missing-value handling
